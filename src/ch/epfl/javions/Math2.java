@@ -1,6 +1,26 @@
 package ch.epfl.javions;/*
  *	Author:      Lancelot Charvillat
- *	Date:        
+ *	Date:
  */
+
 public class Math2 {
+    private Math2() {
+    }
+
+    public static int clamp(int min, int v, int max) {
+        if (min > max) {
+            throw new IllegalArgumentException();
+        }
+        if (v < min) {
+            return min;
+        } else if (v > max) {
+            return max;
+        }
+        return v;
+
+    }
+    public static double asinh(double x){
+        return Math.log(x + Math.sqrt(1+x*x));
+
+    }
 }
