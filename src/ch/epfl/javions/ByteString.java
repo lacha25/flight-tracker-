@@ -7,6 +7,8 @@ import java.util.Arrays;
 import java.util.HexFormat;
 import java.util.Objects;
 
+import static ch.epfl.javions.Preconditions.checkArgument;
+
 public final class ByteString {
     private byte[] byteTab;
 
@@ -14,9 +16,8 @@ public final class ByteString {
         byteTab=bytes.clone();
     }
     public static ByteString ofHexadecimalString(String hexString){
-        if(hexString.length()%2==1){
-            throw new IllegalArgumentException("nombre hexa de longueur impair");
-        }
+        checkArgument(!(hexString.length()%2==1));
+
         HexFormat hf = HexFormat.of().withUpperCase();
         byte[] bytes=hf.parseHex(hexString);
         return new ByteString(bytes);
@@ -26,11 +27,8 @@ public final class ByteString {
         return byteTab.length;
     }
     public int byteAt(int index){
-        if (index>=byteTab.length){
-            throw new IndexOutOfBoundsException("index incorrect");
-        }
+       Objects.checkIndex(index,byteTab.length);
         return byteTab[index] &0xFF;
-
     }
     public long bytesInRange(int fromIndex, int toIndex){
         long number=0;

@@ -3,11 +3,11 @@ package ch.epfl.javions;/*
  *	Date:
  */
 
-public record GeoPos(int longitudeT32,int latitudeT32) {
+import static ch.epfl.javions.Preconditions.checkArgument;
+
+public record GeoPos(int longitudeT32, int latitudeT32) {
     public GeoPos{
-        if(!isValidLatitudeT32(latitudeT32)){
-            throw new IllegalArgumentException();
-        }
+        checkArgument(isValidLatitudeT32(latitudeT32));
     }
     public static boolean isValidLatitudeT32(int latitudeT32){
         return latitudeT32<=Math.pow(2,30) && latitudeT32>=-Math.pow(2,30);

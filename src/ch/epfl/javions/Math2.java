@@ -3,14 +3,14 @@ package ch.epfl.javions;/*
  *	Date:
  */
 
+import static ch.epfl.javions.Preconditions.checkArgument;
+
 public class Math2 {
     private Math2() {
     }
 
     public static int clamp(int min, int v, int max) {
-        if (min > max) {
-            throw new IllegalArgumentException("min > max");
-        }
+        checkArgument(min <= max) ;
         if (v < min) {
             return min;
         } else if (v > max) {
