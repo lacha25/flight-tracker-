@@ -35,7 +35,7 @@ public final class ByteString {
         checkArgument((toIndex-fromIndex)<Long.BYTES);
         Objects.checkFromToIndex(fromIndex,toIndex,byteTab.length);
         for (int i =fromIndex;i<toIndex;++i){
-            int octet=byteTab[i] & 0xFF;
+            int octet= byteAt(i);
             number=number<<8 | octet;
         }
         return number;
