@@ -16,7 +16,7 @@ public final class ByteString {
         byteTab=bytes.clone();
     }
     public static ByteString ofHexadecimalString(String hexString){
-        checkArgument(!(hexString.length()%2==1));
+        checkArgument(hexString.length()%2==0);
 
         HexFormat hf = HexFormat.of().withUpperCase();
         byte[] bytes=hf.parseHex(hexString);
