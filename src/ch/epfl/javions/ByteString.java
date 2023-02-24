@@ -32,6 +32,7 @@ public final class ByteString {
     }
     public long bytesInRange(int fromIndex, int toIndex){
         long number=0;
+        checkArgument((toIndex-fromIndex)<Long.BYTES);
         Objects.checkFromToIndex(fromIndex,toIndex,byteTab.length);
         for (int i =fromIndex;i<toIndex;++i){
             int octet=byteTab[i] & 0xFF;
