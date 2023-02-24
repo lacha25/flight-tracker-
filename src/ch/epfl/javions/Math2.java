@@ -9,7 +9,7 @@ public class Math2 {
 
     public static int clamp(int min, int v, int max) {
         if (min > max) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("min > max");
         }
         if (v < min) {
             return min;
