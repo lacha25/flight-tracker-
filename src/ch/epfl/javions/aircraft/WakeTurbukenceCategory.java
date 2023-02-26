@@ -1,0 +1,20 @@
+package ch.epfl.javions.aircraft;
+
+public enum WakeTurbulenceCategory {
+    LIGHT,MEDIUM,HEAVY,UNKNOWN,;
+
+    public static WakeTurbulenceCategory of(String s) {
+
+        if (s.equals("L")) {
+            return LIGHT;
+        }
+        if(s.equals("M")){
+            return MEDIUM;
+        }
+        if(s.equals("H"))
+        {
+            return HEAVY;
+        }
+        return UNKNOWN;
+    }
+}

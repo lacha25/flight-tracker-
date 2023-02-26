@@ -3,8 +3,6 @@ package ch.epfl.javions;/*
  *	Date:
  */
 
-import static ch.epfl.javions.Units.Length.NAUTICAL_MILE;
-import static ch.epfl.javions.Units.Time.HOUR;
 
 public final class Units {
     private Units(){}
@@ -16,7 +14,7 @@ public final class Units {
         public static final double RADIAN=1;
         public static final double TURN=2*Math.PI*RADIAN;
         public static final double DEGREE=TURN/360;
-        public static final double T32=1/Math.scalb(1/TURN,32);
+        public static final double T32=TURN/Math.scalb(1,32);
     }
     public static class Length{
         private Length(){}
@@ -38,8 +36,8 @@ public final class Units {
     }
     public static class Speed{
         private Speed(){}
-        public static final double KNOT=NAUTICAL_MILE/HOUR;
-        public static final double KILOMETER_PER_HOUR=Length.KILOMETER/HOUR;
+        public static final double KNOT=Length.NAUTICAL_MILE/Time.HOUR;
+        public static final double KILOMETER_PER_HOUR=Length.KILOMETER/Time.HOUR;
 
     }
     public static double convert(double value, double fromUnit, double toUnit){

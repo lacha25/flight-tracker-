@@ -10,7 +10,7 @@ public record GeoPos(int longitudeT32, int latitudeT32) {
         checkArgument(isValidLatitudeT32(latitudeT32));
     }
     public static boolean isValidLatitudeT32(int latitudeT32){
-        return latitudeT32<=Math.pow(2,30) && latitudeT32>=-Math.pow(2,30);
+        return (latitudeT32<=Math.pow(2,30) && latitudeT32>=-Math.pow(2,30));
     }
     public double latitude(){
         return Units.convertFrom(latitudeT32,Units.Angle.T32);
