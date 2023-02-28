@@ -4,10 +4,9 @@ import ch.epfl.javions.Preconditions;
 
 import java.util.regex.Pattern;
 
-public record IcaoAdress(String string) {
+public record IcaoAddress(String string) {
     private final static Pattern OACIPattern = Pattern.compile("[0-9A-F]{6}");
-    public IcaoAdress{
-        Preconditions.checkArgument(!string.isEmpty());
+    public IcaoAddress {
         Preconditions.checkArgument(OACIPattern.matcher(string).matches());
     }
 

@@ -7,6 +7,6 @@ import java.util.regex.Pattern;
 public record AircraftDescription(String string) {
     private final static Pattern DescriptionPattern = Pattern.compile("[ABDGHLPRSTV-][0123468][EJPT-]");
     public AircraftDescription{
-        Preconditions.checkArgument(DescriptionPattern.matcher(string).matches());
+        Preconditions.checkArgument(DescriptionPattern.matcher(string).matches() || string.isEmpty());
     }
 }

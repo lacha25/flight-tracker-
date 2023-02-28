@@ -26,7 +26,7 @@ public final class ByteString {
     }
     public int byteAt(int index){
        Objects.checkIndex(index,byteTab.length);
-        return byteTab[index] &0xFF;
+        return  Byte.toUnsignedInt(byteTab[index]);
     }
     public long bytesInRange(int fromIndex, int toIndex){
         long number=0;
