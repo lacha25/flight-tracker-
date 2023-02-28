@@ -27,8 +27,10 @@ public final class AircraftDatabase {
              BufferedReader fileBuffered = new BufferedReader(fileUnbffered)) {
             String line = "";
             while ((line = fileBuffered.readLine()) != null) {
+                String[] lineSplit = line.split(",");
+                if((address.string()).compareTo(lineSplit[0])<0)
+                    return null;
                 if (line.startsWith(address.string())) {
-                    String[] lineSplit = line.split(",");
                     return new AircraftData(
                             new AircraftRegistration(lineSplit[1]),
                             new AircraftTypeDesignator(lineSplit[2]),
@@ -36,6 +38,7 @@ public final class AircraftDatabase {
                             new AircraftDescription(lineSplit[4]),
                             WakeTurbulenceCategory.of(lineSplit[5]));
                 }
+
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
