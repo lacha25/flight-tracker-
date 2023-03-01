@@ -68,5 +68,6 @@ import org.junit.jupiter.api.Test;
          Assertions.assertEquals(WakeTurbulenceCategory.HEAVY, WakeTurbulenceCategory.of("H"));
          Assertions.assertEquals(WakeTurbulenceCategory.UNKNOWN, WakeTurbulenceCategory.of("X"));
      }
+
  }
 

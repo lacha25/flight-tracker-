@@ -1,8 +1,16 @@
 package ch.epfl.javions.aircraft;
 
+/**
+ * enumeration des differentes categories de turbulences de sillage
+ * UNKNOW correspondant au avion aux turbulences trop faibles ou inconnues
+ */
 public enum WakeTurbulenceCategory {
     LIGHT,MEDIUM,HEAVY,UNKNOWN,;
 
+    /**
+     * @param s
+     * @return un WakeTurbulenceCateory associé au string passé en paramètre
+     */
     public static WakeTurbulenceCategory of(String s) {
 
         if (s.equals("L")) {
