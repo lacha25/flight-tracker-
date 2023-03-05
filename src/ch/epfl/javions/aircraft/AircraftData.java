@@ -7,11 +7,12 @@ import java.util.Objects;
 
 /**
  * collecte les données d'un aéronef et verifie que celle-ci ne sont pas nulles
- * @param registration
- * @param typeDesignator
- * @param model
- * @param description
- * @param wakeTurbulenceCategory
+ * @param registration immatriculation
+ * @param typeDesignator indicateur de type de l'aéronef
+ * @param model model de l'aeronef en String
+ * @param description description de l'aéronef
+ * @param wakeTurbulenceCategory type de turbulences
+ * @throws NullPointerException dans le cas où un des paramètres est nul
  */
 
 public record AircraftData(AircraftRegistration registration, AircraftTypeDesignator typeDesignator, String model, AircraftDescription description, WakeTurbulenceCategory wakeTurbulenceCategory) {

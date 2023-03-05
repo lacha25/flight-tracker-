@@ -14,25 +14,32 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 public final class AircraftDatabase {
     private final String file;
 
+    /**
+     * stocke l'addresse du fichier dans un attribut final de la classe
+     * @param fileName addresse du fichier de la base de données
+     * @throws IllegalArgumentException si le string passé en parametre est vide
+     */
     public AircraftDatabase(String fileName) {
         Preconditions.checkArgument(!fileName.isEmpty());
         file = fileName;
     }
 
     /**
-     * @param address
-     * @return renvoie les données de l'aeronef dont l'adresse OACI à été passée en parametre
+     *extrait le fichier correspondant au deux dernier chiffre de l'adresse OACI et recherche les données correspondant
+     * à cette meme addresse dans ce fichier. Ces données sont ensuites regroupées dans un AircraftData .
+     * @param address IcaoAddress qui est l'addresse OACI de l'aeronef
+     * @return AircraftData qui correspond les données de l'aeronef dont l'adresse OACI à été passée en parametre
      * renvoie null si l'adresse OACI ne correspond à aucun des aeronefs dans le fichier
      */
-    public AircraftData get(IcaoAddress address) {
-        String fileZipped = getClass().getResource("/aircraft.zip").getFile();
-        try (ZipFile zip = new ZipFile(fileZipped);
-             InputStream fileInput = zip.getInputStream(zip.getEntry(file));
+    public AircraftData get(IcaoAddress address) throws IOException {
+        String stringAddress=address.string();
+        try (ZipFile zip = new ZipFile(file);
+             InputStream fileInput = zip.getInputStream(zip.getEntry(stringAddress.substring(stringAddress.length()-2)+".csv"));
              Reader fileUnbffered = new InputStreamReader(fileInput, UTF_8);
              BufferedReader fileBuffered = new BufferedReader(fileUnbffered)) {
             String line = "";
             while ((line = fileBuffered.readLine()) != null) {
-                String[] lineSplit = line.split(",");
+                String[] lineSplit = line.split(",",-1);
                 if((address.string()).compareTo(lineSplit[0])<0)
                     return null;
                 if (line.startsWith(address.string())) {
@@ -45,8 +52,7 @@ public final class AircraftDatabase {
                 }
 
             }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+
         }
         return null;
 

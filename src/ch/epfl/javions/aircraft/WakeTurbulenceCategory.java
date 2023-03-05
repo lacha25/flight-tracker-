@@ -8,8 +8,8 @@ public enum WakeTurbulenceCategory {
     LIGHT,MEDIUM,HEAVY,UNKNOWN,;
 
     /**
-     * @param s
-     * @return un WakeTurbulenceCateory associé au string passé en paramètre
+     * @param s string correspondant a un des WakeTurbulenceCategory
+     * @return WakeTurbulenceCateory associé au string passé en paramètre
      */
     public static WakeTurbulenceCategory of(String s) {
 

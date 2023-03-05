@@ -4,6 +4,9 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.io.IOException;
+import java.net.URLDecoder;
+
+import static java.nio.charset.StandardCharsets.UTF_8;
 
 class AircraftDatabaseTest {
 
@@ -11,8 +14,9 @@ class AircraftDatabaseTest {
 
     @BeforeEach
     void setUp() {
-        String fileName = "14.csv";
-        aircraftDatabase = new AircraftDatabase(fileName);
+        String fileAddress = getClass().getResource("/aircraft.zip").getFile();
+        fileAddress = URLDecoder.decode(fileAddress, UTF_8);
+        aircraftDatabase = new AircraftDatabase(fileAddress);
     }
 
     @Test
@@ -37,5 +41,16 @@ class AircraftDatabaseTest {
     @Test
     void testGetWithNullIcaoAddress() {
         Assertions.assertThrows(NullPointerException.class, () -> aircraftDatabase.get(null));
+    }
+    @Test
+    void testGetWithExistingIcaoAddress2() throws IOException {
+        IcaoAddress icaoAddress = new IcaoAddress("0086FF");
+        AircraftData aircraftData = aircraftDatabase.get(icaoAddress);
+        Assertions.assertNotNull(aircraftData);
+        Assertions.assertEquals("ZS-ALP", aircraftData.registration().string());
+        Assertions.assertEquals("E135", aircraftData.typeDesignator().string());
+        Assertions.assertEquals("EMBRAER ERJ-135", aircraftData.model());
+        Assertions.assertEquals("L2J", aircraftData.description().string());
+        Assertions.assertEquals(WakeTurbulenceCategory.MEDIUM, aircraftData.wakeTurbulenceCategory());
     }
 }
