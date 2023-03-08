@@ -15,11 +15,11 @@ public class PowerComputer {
     private final SamplesDecoder samplesDecoder;
     public PowerComputer(InputStream stream, int batchSize){
         Preconditions.checkArgument(batchSize%8==0 && batchSize>0);
-        samplesTab=new short[batchSize];
-        samplesDecoder=new SamplesDecoder(stream, batchSize);
+        samplesTab=new short[batchSize*2];
+        samplesDecoder=new SamplesDecoder(stream, 2*batchSize);
     }
     public int readBatch(int[] batch) throws IOException {
-        Preconditions.checkArgument(batch.length== samplesTab.length);
+        Preconditions.checkArgument(batch.length== samplesTab.length/2);
         int nbSamples=samplesDecoder.readBatch(samplesTab);
         for (int i = 0; i < nbSamples; i+=2) {
             for (int k = 0; k < 2; k++) {
