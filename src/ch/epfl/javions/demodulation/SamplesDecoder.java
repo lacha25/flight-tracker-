@@ -10,7 +10,8 @@ import java.io.InputStream;
 import java.util.Objects;
 
 /**
- *Retourne un 
+ *décodeur d'échantillons utilisant le flot d'entrée donné pour obtenir
+ * les octets de la radio AirSpy et produisant les échantillons par lots de taille donnée
  */
 public class SamplesDecoder {
     private final InputStream flot;
@@ -18,8 +19,8 @@ public class SamplesDecoder {
 
     /**
      *
-     * @param stream
-     * @param batchSize
+     * @param stream flot d'entré contenant des octets représentant des échantillons au format utilisé par la AirSpy
+     * @param batchSize taille d'un lot d'échantillon
      * @throws IllegalArgumentException si la taille du lot est inférierue ou égale à 0
      * @throws NullPointerException si le stream passé en paramètre est nul
      */
@@ -32,8 +33,8 @@ public class SamplesDecoder {
 
     /**
      *
-     * @param batch
-     * @return
+     * @param batch Tableau servant à contenir les échantillions calculés par la méthode readBatch
+     * @return int, le nombre d'échantillons qui ont été inséré dans le tableau mis en paramètre
      * @throws IOException
      * @throws IllegalArgumentException si la taille du tableau en paramètre n'est pas égal à la
      * taille d'un lot
@@ -42,7 +43,7 @@ public class SamplesDecoder {
         Preconditions.checkArgument(batch.length==tab.length/2);
         int count=flot.readNBytes(tab,0, tab.length);
         for (int i = 0; i < count; i += 2) {
-            short samples = (short)((tab[i + 1] << Byte.SIZE) | (Byte.toUnsignedInt(tab[i])));
+            short samples = (short)((tab[i + 1] << Byte.SIZE)& 0xF00 | (Byte.toUnsignedInt(tab[i])));
             samples = (short)(samples - (1 << 11));
             batch[i / 2] = samples;
         }
