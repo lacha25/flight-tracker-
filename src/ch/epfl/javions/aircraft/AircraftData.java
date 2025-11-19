@@ -1,7 +1,4 @@
-package ch.epfl.javions.aircraft;/*
- *	Author:      Lancelot Charvillat
- *	Date:
- */
+package ch.epfl.javions.aircraft;
 
 import java.util.Objects;
 
@@ -12,10 +9,15 @@ import java.util.Objects;
  * @param model model de l'aeronef en String
  * @param description description de l'aéronef
  * @param wakeTurbulenceCategory type de turbulences
- * @throws NullPointerException dans le cas où un des paramètres est nul
+ * @author Mateo Thonet (364160)
+ * @author Lancelot Charvillat (361694)
  */
 
-public record AircraftData(AircraftRegistration registration, AircraftTypeDesignator typeDesignator, String model, AircraftDescription description, WakeTurbulenceCategory wakeTurbulenceCategory) {
+public record AircraftData(AircraftRegistration registration, AircraftTypeDesignator typeDesignator, String model,
+                           AircraftDescription description, WakeTurbulenceCategory wakeTurbulenceCategory) {
+    /**
+     * @throws NullPointerException dans le cas où un des paramètres est nul
+     */
     public AircraftData{
         Objects.requireNonNull(registration);
         Objects.requireNonNull(typeDesignator);

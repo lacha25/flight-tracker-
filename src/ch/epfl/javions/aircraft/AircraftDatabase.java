@@ -1,15 +1,14 @@
-package ch.epfl.javions.aircraft;/*
- *	Author:      Lancelot Charvillat
- *	Date:
- */
-
+package ch.epfl.javions.aircraft;
 import ch.epfl.javions.Preconditions;
 import java.io.*;
+import java.util.Objects;
 import java.util.zip.ZipFile;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 /**
  * base de donnée de tous les aeronef ( contenus dans un fichier dont le nom est passé en parametre)
+ * @author Mateo Thonet (364160)
+ * @author Lancelot Charvillat (361694)
  */
 public final class AircraftDatabase {
     private final String file;
@@ -20,8 +19,8 @@ public final class AircraftDatabase {
      * @throws IllegalArgumentException si le string passé en parametre est vide
      */
     public AircraftDatabase(String fileName) {
-        Preconditions.checkArgument(!fileName.isEmpty());
-        file = fileName;
+
+        file = Objects.requireNonNull(fileName);
     }
 
     /**
@@ -34,14 +33,16 @@ public final class AircraftDatabase {
     public AircraftData get(IcaoAddress address) throws IOException {
         String stringAddress=address.string();
         try (ZipFile zip = new ZipFile(file);
-             InputStream fileInput = zip.getInputStream(zip.getEntry(stringAddress.substring(stringAddress.length()-2)+".csv"));
+             InputStream fileInput = zip.getInputStream(zip.getEntry(stringAddress.
+                     substring(stringAddress.length()-2)+".csv"));
              Reader fileUnbffered = new InputStreamReader(fileInput, UTF_8);
              BufferedReader fileBuffered = new BufferedReader(fileUnbffered)) {
             String line = "";
             while ((line = fileBuffered.readLine()) != null) {
                 String[] lineSplit = line.split(",",-1);
-                if((address.string()).compareTo(lineSplit[0])<0)
+                if((address.string()).compareTo(lineSplit[0])<0) {
                     return null;
+                }
                 if (line.startsWith(address.string())) {
                     return new AircraftData(
                             new AircraftRegistration(lineSplit[1]),
@@ -50,9 +51,7 @@ public final class AircraftDatabase {
                             new AircraftDescription(lineSplit[4]),
                             WakeTurbulenceCategory.of(lineSplit[5]));
                 }
-
             }
-
         }
         return null;
 

@@ -8,7 +8,7 @@ import java.net.URLDecoder;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 
-class AircraftDatabaseTest {
+class AircraftDatabaseTest1 {
 
     private AircraftDatabase aircraftDatabase;
 

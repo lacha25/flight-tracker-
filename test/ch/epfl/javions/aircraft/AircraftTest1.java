@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 
- class AircraftTest {
+ class AircraftTest1 {
      @Test
      void testValidIcaoAddress() {
          Assertions.assertDoesNotThrow(() -> new IcaoAddress("4B1814"));

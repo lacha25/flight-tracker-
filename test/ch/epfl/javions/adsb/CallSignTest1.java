@@ -4,7 +4,7 @@ package ch.epfl.javions.adsb;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-class CallSignTest {
+class CallSignTest1 {
 
     @Test
     void testValidCallSign() {

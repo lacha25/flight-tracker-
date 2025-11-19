@@ -12,6 +12,8 @@ import java.util.Objects;
 
 /**
  * Fenêtre de taille fixe sur une séquence d'échantillon de puissance produit par un calculateur de puissance
+ * @author Mateo Thonet (364160)
+ * @author Lancelot Charvillat (361694)
  */
 
 public final class PowerWindow {
@@ -25,24 +27,22 @@ public final class PowerWindow {
     private int numberSamples;
 
     /**
-     *
      * @param stream, InputStream, flux d'entrée à partir duquel les échantillons de puissance sont lus
      * @param windowSize, int, la taille de la fenêtre, doit être strictement positive et ne pas dépasser BATCH_SIZE
      * @throws IOException, Exception, lancée si une erreur de lecture se produit
      */
     public PowerWindow(InputStream stream, int windowSize) throws IOException {
         Preconditions.checkArgument(0 < windowSize && windowSize <= BATCH_SIZE);
-        this.powerComputer = new PowerComputer(stream, BATCH_SIZE);
-        this.currentBuffer = new int[BATCH_SIZE];
-        this.otherBuffer = new int[BATCH_SIZE];
+        powerComputer = new PowerComputer(stream, BATCH_SIZE);
+        currentBuffer = new int[BATCH_SIZE];
+        otherBuffer = new int[BATCH_SIZE];
         numberSamples = powerComputer.readBatch(currentBuffer);
-        this.currentPosition = 0;
+        currentPosition = 0;
         this.windowSize = windowSize;
-        this.batchPosition = 0;
+        batchPosition = 0;
     }
 
     /**
-     *
      * @return int, la taille fixe de la fenêtre, windowSize
      */
     public int size() {
@@ -50,7 +50,6 @@ public final class PowerWindow {
     }
 
     /**
-     *
      * @return long, la position actuelle, currentPosition, de la fenêtre
      */
     public long position() {
@@ -58,7 +57,6 @@ public final class PowerWindow {
     }
 
     /**
-     *
      * Indique si la fenêtre est pleine, si elle est remplie d'échantillons
      * @return boolean, true si la fenêtre est pleine, false sinon
      */
@@ -67,7 +65,6 @@ public final class PowerWindow {
     }
 
     /**
-     *
      * Retourne l'échantillon de puissance à la position spécifiée dans la fenêtre
      * @param i, int, la position de l'échantillon de puissance à récupérer
      * @throws IndexOutOfBoundsException, Exception, lancée si la position spécifiée est en dehors de la fenêtre.
@@ -82,7 +79,6 @@ public final class PowerWindow {
     }
 
     /**
-     *
      * Avance la fenêtre d'une position
      * @throws IOException, Exception, lancée si une erreur de lecture se produit
      */
@@ -102,7 +98,6 @@ public final class PowerWindow {
     }
 
     /**
-     *
      * Avance la fenêtre d'un nombre spécifié de position en faisant appel à la méthode advance offset fois
      * @param offset, int, le nombre de positions dont sera avancée la fenêtre
      * @throws IOException, Exception, lancée si une erreur de lecture se produit

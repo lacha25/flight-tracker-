@@ -1,18 +1,17 @@
 package ch.epfl.javions;
-/*
- *  Author:     Mate
- *  Date:       23.02.23
- */
-
 /**
  * Contient les méthodes nécessaires afin de pouvoir projeter des coordonnées géographiques en tenant compte de la
  * projection Web Mercator
+ *
+ * Classe non instanciable
+ *
+ * @author Mateo Thonet (364160)
+ * @author Lancelot Charvillat (361694)
  */
-public class WebMercator {
+public final class WebMercator {
     private WebMercator(){}
 
     /**
-     *
      * Projette la coordonnée x en utilisant les formules de projection Web Mercator en fonction du niveau de zoom donné
      * @param zoomLevel, int, niveau de zoom
      * @param longitude, double, longitude
@@ -23,7 +22,6 @@ public class WebMercator {
     }
 
     /**
-     *
      * Projette la coordonnée y en utilisant les formules de projection Web Mercator en fonction du niveau de zoom donné
      * @param zoomLevel, int, niveau de zoom
      * @param latitude, double, longitude

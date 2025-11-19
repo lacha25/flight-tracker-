@@ -6,7 +6,7 @@ package ch.epfl.sigcheck;
 // pour cette étape du projet sont corrects.
 
 final class SignatureChecks_4 {
- /*   private SignatureChecks_4() {}
+   private SignatureChecks_4() {}
 
     void checkAdsbDemodulator() throws Exception {
         v01 = new ch.epfl.javions.demodulation.AdsbDemodulator(v02);
@@ -61,5 +61,5 @@ final class SignatureChecks_4 {
     double v14;
     ch.epfl.javions.adsb.CallSign v15;
     ch.epfl.javions.GeoPos v16;
-    ch.epfl.javions.adsb.Message v17;*/
+    ch.epfl.javions.adsb.Message v17;
 }

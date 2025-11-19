@@ -3,6 +3,8 @@ package ch.epfl.javions;
 
 /**
  * Offre des méthodes vérifiant des conditions et lançant des exceptions si celles-ci ne sont pas respectée
+ * @author Mateo Thonet (364160)
+ * @author Lancelot Charvillat (361694)
  */
 public final class Preconditions {
     private Preconditions(){}

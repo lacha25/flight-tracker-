@@ -1,48 +1,92 @@
 package ch.epfl.javions.demodulation;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.util.Arrays;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-public class SamplesDecoderTest {
+import static org.junit.jupiter.api.Assertions.*;
 
-   
+class SamplesDecoderTest {
+    private static final int SAMPLES_COUNT = 1 << 12;
+    private static final int BIAS = 1 << 11;
 
-    @Test
-    public void testReadBatchInvalidBatchSize() throws IOException {
-        byte[] data = {0x00,(byte) 0x80, (byte) 0xFF, 0x7F};
-        ByteArrayInputStream stream = new ByteArrayInputStream(data);
+    private static byte[] getSampleBytes() {
+        var sampleBytes = new byte[SAMPLES_COUNT * Short.BYTES];
+        var sampleBytesBuffer = ByteBuffer.wrap(sampleBytes)
+                .order(ByteOrder.LITTLE_ENDIAN)
+                .asShortBuffer();
 
-        SamplesDecoder decoder = new SamplesDecoder(stream, 2);
-
-        short[] batch = new short[3];
-        Assertions.assertThrows(IllegalArgumentException.class, () -> decoder.readBatch(batch));
+        for (int i = 0; i < SAMPLES_COUNT; i += 1)
+            sampleBytesBuffer.put((short) i);
+        return sampleBytes;
     }
 
     @Test
-    public void testConstructorNullStream() {
-        Assertions.assertThrows(NullPointerException.class, () -> new SamplesDecoder(null, 2));
+    void samplesDecoderConstructorThrowsWithInvalidBatchSize() {
+        var stream = new ByteArrayInputStream(new byte[0]);
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new SamplesDecoder(stream, -1));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new SamplesDecoder(stream, 0));
     }
 
     @Test
-    public void testConstructorInvalidBatchSize() {
-        Assertions.assertThrows(IllegalArgumentException.class, () -> new SamplesDecoder(new ByteArrayInputStream(new byte[0]), -1));
+    void samplesDecoderConstructorThrowsWithNullStream() {
+        assertThrows(
+                NullPointerException.class,
+                () -> new SamplesDecoder(null, 1));
     }
+
     @Test
-    void readBatch() throws IOException {
-        short[] expected = new short[]{-3, 8 ,-9 ,-8, -5 ,-8, -12, -16, -23 ,-9};
-        short[] actual = new short[1201];
+    void samplesDecoderReadBatchThrowsOnInvalidBatchSize() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            try (var byteStream = new ByteArrayInputStream(getSampleBytes())) {
+                var batchSize = 1024;
+                var actualSamples = new short[batchSize - 1];
+                var samplesDecoder = new SamplesDecoder(byteStream, batchSize);
+                samplesDecoder.readBatch(actualSamples);
+            }
+        });
+    }
 
+    @Test
+    void samplesDecoderReadBatchCorrectlyReadsSamples() throws IOException {
+        try (var byteStream = new ByteArrayInputStream(getSampleBytes())) {
+            var expectedSamples = new short[SAMPLES_COUNT];
+            for (int i = 0; i < SAMPLES_COUNT; i += 1)
+                expectedSamples[i] = (short) (i - BIAS);
 
-        InputStream stream = new FileInputStream("resources/Samples.bin");
-       SamplesDecoder a = new SamplesDecoder(stream,1201);
-                a.readBatch(actual);
-       short[] br = Arrays.copyOfRange(actual,0,10);
-        Assertions.assertArrayEquals(expected,br);
+            var actualSamples = new short[SAMPLES_COUNT];
+            var samplesDecoder = new SamplesDecoder(byteStream, actualSamples.length);
+            var readSamples = samplesDecoder.readBatch(actualSamples);
+            assertEquals(SAMPLES_COUNT, readSamples);
+            assertArrayEquals(expectedSamples, actualSamples);
+        }
+    }
+
+    @Test
+    void samplesDecoderWorksWithDifferentBatchSizes() throws IOException {
+        var expectedSamples = new short[SAMPLES_COUNT];
+        for (int i = 0; i < SAMPLES_COUNT; i += 1)
+            expectedSamples[i] = (short) (i - BIAS);
+
+        for (var batchSize = 1; batchSize < SAMPLES_COUNT; batchSize *= 2) {
+            try (var byteStream = new ByteArrayInputStream(getSampleBytes())) {
+                var samplesDecoder = new SamplesDecoder(byteStream, batchSize);
+                var actualSamples = new short[SAMPLES_COUNT];
+                var batch = new short[batchSize];
+                for (var i = 0; i < SAMPLES_COUNT / batchSize; i += 1) {
+                    var samplesRead = samplesDecoder.readBatch(batch);
+                    assertEquals(batchSize, samplesRead);
+                    System.arraycopy(batch, 0, actualSamples, i * batchSize, batchSize);
+                }
+                assertArrayEquals(expectedSamples, actualSamples);
+            }
+        }
     }
 }
